@@ -5,7 +5,6 @@ import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
 import android.view.Gravity
-import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.ScrollView
@@ -15,7 +14,7 @@ import java.util.Locale
 
 class MainActivity : Activity() {
 
-    private val background = Color.rgb(7, 12, 24)
+    private val screenBgColor = Color.rgb(7, 12, 24)
     private val panel = Color.rgb(17, 27, 44)
     private val cyan = Color.rgb(0, 220, 255)
     private val gold = Color.rgb(245, 185, 65)
@@ -33,7 +32,7 @@ class MainActivity : Activity() {
     private fun showDashboard() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(background)
+            setBackgroundColor(screenBgColor)
             setPadding(20, 22, 20, 20)
         }
 
@@ -69,6 +68,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
         }
         scroll.addView(content)
+
         root.addView(
             scroll,
             LinearLayout.LayoutParams(
@@ -117,9 +117,13 @@ class MainActivity : Activity() {
             "EEEE, dd MMMM yyyy  •  HH:mm:ss",
             Locale.getDefault()
         )
+
         clock.text = formatter.format(Date())
+
         clock.postDelayed({
-            if (!isFinishing) updateClock()
+            if (!isFinishing) {
+                updateClock()
+            }
         }, 1000)
     }
 
@@ -176,6 +180,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
             setPadding(12, 17, 12, 17)
             setBackgroundColor(panel)
+
             val params = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
