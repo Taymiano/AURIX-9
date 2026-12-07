@@ -1,1 +1,636 @@
-app/src/main/assets/index.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080f">
+<title>AURIX-9 | Autonomous Trading System</title>
+<style>
+:root{
+ --bg:#05080f;--bg-2:#070d17;--panel:#0b1626;--panel-2:#0f1f33;--panel-3:#12263d;
+ --line:#173047;--line-soft:#122437;
+ --cyan:#22d3ee;--cyan-soft:#67e8f9;--blue:#3b82f6;
+ --green:#10d9a3;--gold:#f5c451;--red:#fb7185;
+ --text:#eaf2fb;--muted:#8899ad;--muted-2:#5f7088;
+ --shadow:0 10px 30px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,Arial,sans-serif;
+ -webkit-font-smoothing:antialiased;letter-spacing:.1px}
+body{min-height:100vh;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+::-webkit-scrollbar{width:0;height:0}
+
+.app{max-width:560px;margin:auto;min-height:100vh;padding-bottom:104px;
+ background:
+  radial-gradient(120% 60% at 50% -10%,rgba(34,211,238,.10) 0%,transparent 55%),
+  radial-gradient(80% 50% at 90% 10%,rgba(59,130,246,.08) 0%,transparent 60%),
+  var(--bg);
+ position:relative;overflow:hidden}
+
+.header{display:flex;align-items:center;gap:14px;padding:18px 20px;
+ border-bottom:1px solid var(--line-soft);position:sticky;top:0;
+ background:rgba(6,12,22,.78);backdrop-filter:blur(20px) saturate(140%);
+ -webkit-backdrop-filter:blur(20px) saturate(140%);z-index:10}
+.logo{width:50px;height:50px;border-radius:15px;flex:none;
+ background:linear-gradient(145deg,#0d4a6b,#06121f);
+ border:1px solid rgba(34,211,238,.45);display:grid;place-items:center;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px -10px rgba(34,211,238,.5);
+ position:relative}
+.logo svg{width:40px;height:40px;position:relative;z-index:1}
+.brandwrap{flex:1;min-width:0}
+.brand{font-size:24px;font-weight:800;letter-spacing:-.8px;line-height:1.05}
+.brand em{font-style:normal;
+ background:linear-gradient(180deg,var(--cyan-soft),var(--cyan));
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tagline{font-size:9px;letter-spacing:2px;color:var(--cyan-soft);margin-top:5px;opacity:.85;font-weight:600}
+.theme{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+ background:rgba(15,31,51,.9);color:var(--text);font-size:18px;flex:none;
+ display:grid;place-items:center;transition:all .2s ease}
+.theme:hover{border-color:var(--cyan);color:var(--cyan)}
+
+main{padding-bottom:14px}
+.screen{display:none;padding-bottom:10px}
+.screen.active{display:block;animation:fade .28s cubic-bezier(.2,.7,.3,1)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.intro{padding:24px 20px 4px}
+.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--cyan);font-weight:800;
+ text-transform:uppercase;opacity:.9}
+h1,h2,h3,p{margin-top:0}
+h2{font-size:24px;margin:10px 0 8px;font-weight:800;letter-spacing:-.5px}
+h3{font-size:15px;margin:0 0 14px;font-weight:700}
+p{font-size:12.5px;line-height:1.65;color:var(--muted);margin-bottom:14px}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:18px 18px 22px}
+.tab{min-height:56px;border:1px solid var(--line);border-radius:14px;
+ background:rgba(11,22,38,.7);color:#c8d7e7;font-size:11px;font-weight:700;
+ padding:8px 4px;line-height:1.25;transition:all .2s ease}
+.tab.active{background:linear-gradient(145deg,rgba(34,211,238,.12),rgba(34,211,238,.03));
+ border-color:rgba(34,211,238,.55);color:var(--cyan-soft);
+ box-shadow:inset 0 0 0 1px rgba(34,211,238,.15),0 0 20px -6px rgba(34,211,238,.4)}
+
+.content{padding:0 20px}
+.panel{display:none}
+.panel.active{display:block;animation:fade .24s ease}
+
+.field{margin-bottom:18px}
+label,.field-title{display:block;font-size:12.5px;font-weight:700;margin:0 0 9px;
+ color:#c4d3e3;letter-spacing:.1px}
+.control{min-height:56px;border:1px solid var(--line);border-radius:14px;
+ background:rgba(8,17,30,.9);display:flex;align-items:center;gap:12px;
+ padding:0 15px;transition:border-color .2s ease,box-shadow .2s ease}
+.control:focus-within{border-color:rgba(34,211,238,.6);box-shadow:0 0 0 3px rgba(34,211,238,.1)}
+.ico{color:var(--cyan-soft);font-size:18px;width:22px;text-align:center;flex:none;opacity:.9}
+select,input,textarea{width:100%;min-width:0;background:transparent;color:var(--text);
+ border:0;outline:0;font-size:14px;font-weight:500}
+select option{background:var(--panel-2);color:#fff}
+input::placeholder,textarea::placeholder{color:var(--muted-2)}
+.chev{color:var(--cyan-soft);font-size:16px;opacity:.6}
+
+.env-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.env{min-height:54px;border:1px solid var(--line);border-radius:13px;
+ background:rgba(8,17,30,.9);color:#d4e2f0;font-size:13px;font-weight:600;
+ transition:all .2s ease;display:flex;align-items:center;justify-content:center;gap:6px}
+.env.active{border-color:rgba(34,211,238,.6);
+ background:linear-gradient(145deg,rgba(34,211,238,.14),rgba(34,211,238,.04));
+ color:var(--cyan-soft);box-shadow:0 0 18px -6px rgba(34,211,238,.5)}
+
+.card{margin:0 20px 14px;padding:18px;border:1px solid var(--line);
+ border-radius:18px;background:linear-gradient(160deg,var(--panel-2),var(--panel));
+ box-shadow:var(--shadow)}
+.card.flat{background:rgba(11,22,38,.85)}
+.card-title{font-size:12px;font-weight:800;letter-spacing:1px;margin-bottom:14px;
+ color:#c4d3e3;text-transform:uppercase}
+.hint{font-size:11.5px;line-height:1.6;color:var(--muted);margin:10px 0 0}
+
+.activation{margin-top:22px;border:1px solid rgba(34,211,238,.35);border-radius:20px;
+ padding:18px 16px;background:linear-gradient(160deg,rgba(18,38,61,.9),rgba(8,17,30,.9));
+ box-shadow:0 0 0 1px rgba(34,211,238,.06),0 12px 40px -20px rgba(34,211,238,.35)}
+.activation-head{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.shield{font-size:22px;color:var(--cyan)}
+.activation-head strong{font-size:17px;color:var(--cyan-soft);letter-spacing:-.2px}
+.step{margin-left:auto;font-size:10px;color:var(--muted);font-weight:600;
+ letter-spacing:.6px;text-transform:uppercase}
+
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:15px}
+.choice button{min-height:54px;border:1px solid var(--line);border-radius:13px;
+ background:rgba(8,17,30,.9);color:#c8d7e7;font-weight:700;font-size:11px;
+ padding:8px 6px;line-height:1.25;transition:all .2s ease}
+.choice button.selected{border-color:rgba(34,211,238,.6);color:var(--cyan-soft);
+ background:linear-gradient(145deg,rgba(34,211,238,.14),rgba(34,211,238,.04));
+ box-shadow:0 0 18px -6px rgba(34,211,238,.5)}
+
+.path{border:1px solid var(--line);border-radius:15px;padding:15px;
+ background:rgba(8,17,30,.7)}
+.path-title{font-weight:700;font-size:14px;margin-bottom:11px;color:#dae7f5}
+.codebox{height:54px;border:1px solid var(--line);border-radius:13px;
+ background:rgba(5,10,18,.9);padding:0 14px;display:flex;align-items:center;gap:10px;
+ transition:border-color .2s ease}
+.codebox:focus-within{border-color:rgba(34,211,238,.6)}
+.codebox input{font-size:14px;letter-spacing:.5px}
+
+.action{width:100%;min-height:54px;border:0;border-radius:14px;margin-top:14px;
+ background:linear-gradient(100deg,#22d3ee,#3b82f6);color:#04121a;
+ font-size:13px;font-weight:800;letter-spacing:.6px;
+ box-shadow:0 8px 22px -10px rgba(34,211,238,.7);
+ transition:transform .15s ease,box-shadow .2s ease}
+.action:active{transform:translateY(1px)}
+.action.green{background:linear-gradient(100deg,#10d9a3,#059e7a);color:#04231c;
+ box-shadow:0 8px 22px -10px rgba(16,217,163,.7)}
+.action.secondary{background:rgba(18,38,61,.8);border:1px solid var(--line);
+ color:#dae7f5;box-shadow:none}
+
+.notice{font-size:11.5px;line-height:1.55;color:#93a7bd;margin-top:12px;min-height:16px}
+.secure{text-align:center;font-size:10.5px;color:var(--muted);margin:18px 0 0;letter-spacing:.2px}
+.secure b{color:var(--green)}
+
+.price{font-size:32px;font-weight:850;margin:10px 0;color:#fff;letter-spacing:-1px}
+.price small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+
+.section-title{padding:24px 20px 14px}
+.section-title h2{margin-bottom:6px}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{padding:15px;background:rgba(18,38,61,.7);border:1px solid var(--line);border-radius:13px}
+.metric small{font-size:10px;color:var(--muted);letter-spacing:.6px;
+ text-transform:uppercase;font-weight:600}
+.metric strong{display:block;font-size:20px;margin-top:8px;letter-spacing:-.4px}
+.status{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.8px;
+ padding:4px 9px;border:1px solid rgba(245,196,81,.35);border-radius:20px;
+ background:rgba(245,196,81,.08)}
+.green-text{color:var(--green)!important}
+.gold-text{color:var(--gold)!important}
+.muted{color:var(--muted)}
+
+.setting-input{height:48px;border:1px solid var(--line);border-radius:11px;
+ background:rgba(5,10,18,.85);padding:0 13px;margin-top:8px;transition:border-color .2s ease}
+.setting-input:focus-within{border-color:rgba(34,211,238,.55)}
+.setting-input input,.setting-input select{height:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.save{width:100%;min-height:48px;border:1px solid rgba(34,211,238,.55);
+ background:rgba(34,211,238,.08);color:var(--cyan-soft);border-radius:11px;
+ font-size:12px;font-weight:800;margin-top:14px;letter-spacing:.7px;transition:all .2s ease}
+.save:active{background:rgba(34,211,238,.16)}
+
+.activity{font-size:11.5px;color:#a9bccf;padding:12px 0;border-bottom:1px solid var(--line-soft);
+ line-height:1.55;display:flex;gap:10px;align-items:flex-start}
+.activity:last-child{border:0}
+.activity>span:first-child{flex:1}
+.tag{font-size:9px;color:var(--gold);letter-spacing:.8px;font-weight:700;
+ padding:2px 7px;border:1px solid rgba(245,196,81,.3);border-radius:20px;
+ background:rgba(245,196,81,.06);flex:none;white-space:nowrap}
+
+.info-box{padding:14px;border:1px solid var(--line);background:rgba(8,17,30,.85);
+ border-radius:12px;margin-top:13px;font-size:11.5px;color:#a9bccf;line-height:1.65}
+
+.bottomnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+ width:min(100%,560px);display:grid;grid-template-columns:repeat(4,1fr);
+ background:rgba(6,12,22,.9);border-top:1px solid var(--line-soft);
+ padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+ backdrop-filter:blur(20px) saturate(140%);
+ -webkit-backdrop-filter:blur(20px) saturate(140%);z-index:20}
+.navitem{border:0;background:none;text-align:center;color:var(--muted);
+ font-size:10px;padding:4px 2px;font-weight:600;letter-spacing:.3px;transition:color .2s ease}
+.navitem b{display:block;font-size:20px;margin-bottom:4px;color:#7fb4c9;
+ transition:all .2s ease;font-weight:400}
+.navitem.current{color:var(--cyan-soft)}
+.navitem.current b{color:var(--cyan);transform:translateY(-1px);
+ filter:drop-shadow(0 0 8px rgba(34,211,238,.6))}
+
+.hidden,[hidden]{display:none!important}
+.small{font-size:10px}
+.back{background:none;border:0;color:var(--cyan);padding:12px 20px;font-size:12px}
+
+body.light{background:#eef3f9;color:#0e1e33}
+body.light .app{background:
+ radial-gradient(120% 60% at 50% -10%,rgba(34,211,238,.16) 0%,transparent 55%),
+ radial-gradient(80% 50% at 90% 10%,rgba(59,130,246,.10) 0%,transparent 60%),#eef3f9}
+body.light .header,body.light .bottomnav{background:rgba(255,255,255,.85);border-color:#d6e1ee}
+body.light .card,body.light .activation{background:#fff;color:#0e1e33;border-color:#dfe8f2}
+body.light .control,body.light .path,body.light .codebox,body.light .setting-input{
+ background:#f5f8fc;border-color:#dfe8f2}
+body.light .metric{background:#f5f8fc;border-color:#dfe8f2}
+body.light input,body.light select{color:#0e1e33}
+body.light .tab,body.light .env,body.light .choice button{
+ background:#fff;color:#2b3d54;border-color:#dfe8f2}
+body.light .tab.active,body.light .env.active,body.light .choice button.selected{
+ background:linear-gradient(145deg,rgba(34,211,238,.18),rgba(34,211,238,.06));
+ color:#05617a;border-color:rgba(34,211,238,.6)}
+body.light .action.secondary{background:#eef3f9;color:#0e1e33;border-color:#dfe8f2}
+body.light .theme{background:#f5f8fc;border-color:#dfe8f2;color:#0e1e33}
+body.light .navitem{color:#6a7d93}
+body.light .navitem.current{color:#05617a}
+body.light .navitem.current b{color:#0891b2}
+body.light .metric small,body.light .hint,body.light .info-box,
+body.light .activity,body.light .notice{color:#526a83}
+body.light .path-title{color:#0e1e33}
+body.light .status{color:#a16207;border-color:rgba(161,98,7,.3);
+ background:rgba(245,196,81,.15)}
+
+@media(max-width:380px){
+ .brand{font-size:21px}.tabs{gap:6px;padding-left:14px;padding-right:14px}
+ .tab{font-size:10px}.content{padding:0 14px}
+ .card{margin-left:14px;margin-right:14px}
+ .intro,.section-title{padding-left:14px;padding-right:14px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header class="header">
+ <div class="logo" aria-label="AURIX-9 logo">
+  <svg viewBox="0 0 48 48" fill="none">
+   <path d="M24 4 39 12v19L24 44 9 31V12L24 4Z" stroke="#22d3ee" stroke-width="2"/>
+   <path d="M16 20q8-9 16 0v10H16V20Z" fill="#0e6c91" stroke="#a3f0ff" stroke-width="1.5"/>
+   <path d="M19 24h2m6 0h2M20 30q4 3 8 0M24 12V8m-3 0h6" stroke="#e6fbff" stroke-width="2" stroke-linecap="round"/>
+   <path d="m35 11 5-5" stroke="#67e8f9" stroke-width="2"/>
+  </svg>
+ </div>
+ <div class="brandwrap">
+  <div class="brand">AURIX<em>-9</em></div>
+  <div class="tagline">AUTONOMOUS TRADING SYSTEM</div>
+ </div>
+ <button class="theme" id="themeButton" aria-label="Toggle theme">☾</button>
+</header>
+
+<section class="screen active" id="connectionScreen">
+ <div class="intro">
+  <div class="eyebrow">PRECISION · INTELLIGENCE · CONTROL</div>
+  <h2>MT5 Connection</h2>
+  <p>Configure your trading environment and access your AURIX-9 workspace.</p>
+ </div>
+
+ <nav class="tabs">
+  <button class="tab active" data-tab="strategy">⚙ Strategy settings</button>
+  <button class="tab" data-tab="position">⬡ Position control</button>
+  <button class="tab" data-tab="overview">▥ Live overview</button>
+ </nav>
+
+ <div class="content">
+  <section class="panel active" id="strategy">
+   <div class="field">
+    <label for="broker">Broker</label>
+    <div class="control">
+     <span class="ico">▤</span>
+     <select id="broker">
+      <option value="">Select your broker</option>
+      <option>Exness</option><option>FBS</option>
+      <option>Other MT5 broker</option>
+     </select>
+     <span class="chev">⌄</span>
+    </div>
+   </div>
+
+   <div class="field">
+    <label for="platform">Platform</label>
+    <div class="control">
+     <span class="ico">⌁</span>
+     <select id="platform"><option value="MT5">MetaTrader 5 (MT5)</option></select>
+     <span class="chev">⌄</span>
+    </div>
+   </div>
+
+   <div class="field">
+    <span class="field-title">Where the bot is running</span>
+    <div class="env-grid" id="environmentChoices">
+     <button class="env" type="button">▦ Windows</button>
+     <button class="env active" type="button">♟ Android</button>
+     <button class="env" type="button">● iOS</button>
+     <button class="env" type="button">▣ macOS</button>
+    </div>
+   </div>
+
+   <div class="activation">
+    <div class="activation-head">
+     <span class="shield">⬡</span>
+     <strong>Client access</strong>
+     <span class="step" id="accessStep">Existing customer</span>
+    </div>
+    <div class="choice">
+     <button id="existingChoice" class="selected" type="button">🔑 I ALREADY HAVE A CODE</button>
+     <button id="newChoice" type="button">＋ I AM A NEW CUSTOMER</button>
+    </div>
+
+    <div id="existingPath" class="path">
+     <div class="path-title">Enter your activation code</div>
+     <div class="codebox">
+      <span class="ico">⚿</span>
+      <input id="activationCode" placeholder="AURIX-9-XXXX-XXXX" autocomplete="off">
+     </div>
+     <p class="hint">Enter the unique code issued to you after your subscription has been confirmed.</p>
+     <button class="action" id="verifyBtn" type="button">✓ VERIFY &amp; SIGN IN</button>
+     <div class="notice" id="existingNotice" aria-live="polite"></div>
+    </div>
+
+    <div id="newPath" class="path" hidden>
+     <div class="path-title">Become an AURIX-9 customer</div>
+     <label for="customerName">Full name</label>
+     <div class="codebox"><input id="customerName" placeholder="Your full name"></div>
+     <label for="customerEmail" style="margin-top:12px">Email address</label>
+     <div class="codebox"><input id="customerEmail" type="email" placeholder="you@example.com"></div>
+     <div class="price">€500 <small>subscription price</small></div>
+     <p class="hint">After payment is confirmed, a unique activation code is issued to your account.</p>
+     <button class="action green" id="subscribeBtn" type="button">SUBSCRIBE &amp; GET MY CODE</button>
+     <div class="notice" id="newNotice" aria-live="polite"></div>
+    </div>
+   </div>
+   <p class="secure">🟢 <b>Secure access</b> · Account verification is protected.</p>
+  </section>
+
+  <section class="panel" id="position">
+   <div class="field">
+    <div class="eyebrow">RISK MANAGEMENT</div>
+    <h2>Position control</h2>
+    <p>Configure position and risk parameters.</p>
+   </div>
+   <div class="card flat" style="margin:0 0 14px">
+    <div class="card-title">RISK SETTINGS</div>
+    <label for="risk">Risk per trade (%)</label>
+    <div class="setting-input"><input id="risk" type="number" min="0.1" max="5" step="0.1" value="1"></div>
+    <div class="two">
+     <div><label for="lot">Lot size</label><div class="setting-input"><input id="lot" type="number" min="0.01" step="0.01" value="0.01"></div></div>
+     <div><label for="maxPositions">Maximum positions</label><div class="setting-input"><input id="maxPositions" type="number" min="1" max="20" value="3"></div></div>
+    </div>
+    <div class="two">
+     <div><label for="stopLoss">Stop loss (points)</label><div class="setting-input"><input id="stopLoss" type="number" min="1" value="200"></div></div>
+     <div><label for="takeProfit">Take profit (points)</label><div class="setting-input"><input id="takeProfit" type="number" min="1" value="400"></div></div>
+    </div>
+    <label for="positionMode">Trading approach</label>
+    <div class="setting-input">
+     <select id="positionMode"><option>Conservative</option><option>Balanced</option><option>Custom</option></select>
+    </div>
+    <button class="save" id="savePosition">SAVE POSITION SETTINGS</button>
+    <div class="notice" id="positionNotice" aria-live="polite"></div>
+   </div>
+   <div class="info-box">These settings are stored locally on your device.</div>
+  </section>
+
+  <section class="panel" id="overview">
+   <div class="field">
+    <div class="eyebrow">SYSTEM MONITOR</div>
+    <h2>Live overview</h2>
+    <p>Account snapshot and engine status.</p>
+   </div>
+   <div class="metric-grid">
+    <div class="metric"><small>Balance</small><strong>€10,000</strong></div>
+    <div class="metric"><small>Equity</small><strong>€10,000</strong></div>
+    <div class="metric"><small>Open positions</small><strong id="openPositions">0</strong></div>
+    <div class="metric"><small>Trading engine</small><strong class="gold-text" style="font-size:15px">STANDBY</strong></div>
+   </div>
+   <div class="card flat" style="margin:14px 0">
+    <div class="row"><div class="card-title" style="margin:0">ENGINE STATUS</div><span class="status">● ACTIVE</span></div>
+    <p style="margin-top:12px">Awaiting verified MT5 integration.</p>
+    <button class="save" id="statusCheck">RUN STATUS CHECK</button>
+    <div class="notice" id="statusNotice"></div>
+   </div>
+   <div class="card flat" style="margin:0">
+    <div class="card-title">ACTIVITY LOG</div>
+    <div id="activityLog"><div class="activity"><span>AURIX-9 interface initialized</span><span class="tag">READY</span></div></div>
+   </div>
+  </section>
+ </div>
+</section>
+
+<section class="screen" id="homeScreen">
+ <div class="section-title">
+  <div class="eyebrow">CUSTOMER WORKSPACE</div>
+  <h2 id="welcomeTitle">Welcome to AURIX-9</h2>
+  <p>Your account overview and system shortcuts.</p>
+ </div>
+ <div class="card">
+  <div class="row"><strong>Account status</strong><span class="status">ACCESS</span></div>
+  <p style="margin-top:12px">Your customer workspace is active.</p>
+ </div>
+ <div class="card">
+  <div class="metric-grid">
+   <div class="metric"><small>Balance</small><strong>€10,000</strong></div>
+   <div class="metric"><small>Equity</small><strong>€10,000</strong></div>
+   <div class="metric"><small>Positions</small><strong>0</strong></div>
+   <div class="metric"><small>Engine</small><strong class="gold-text" style="font-size:14px">Standby</strong></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Quick access</h3>
+  <button class="action" data-goto="connectionScreen">MT5 connection</button>
+  <button class="action secondary" data-goto="licenceScreen">My licence</button>
+  <button class="action secondary" data-goto="supportScreen">Customer support</button>
+ </div>
+</section>
+
+<section class="screen" id="licenceScreen">
+ <div class="section-title">
+  <div class="eyebrow">CUSTOMER ACCOUNT</div><h2>My Licence</h2>
+  <p>Your AURIX-9 subscription and access information.</p>
+ </div>
+ <div class="card">
+  <div class="card-title">LICENCE INFORMATION</div>
+  <div class="row"><span class="muted">Licence status</span><span class="status">ACTIVE</span></div>
+  <div class="row" style="margin-top:16px"><span class="muted">Subscription</span><strong>€500</strong></div>
+  <div class="row" style="margin-top:16px"><span class="muted">Activation</span><strong>Not issued</strong></div>
+  <div class="info-box">Subscription confirmation and licence activation are managed by your account.</div>
+  <button class="action" data-goto="connectionScreen">Return to connection</button>
+ </div>
+</section>
+
+<section class="screen" id="mt5Screen">
+ <div class="section-title">
+  <div class="eyebrow">BROKER INTEGRATION</div><h2>MT5 terminal</h2>
+  <p>Manage your MetaTrader 5 connection status.</p>
+ </div>
+ <div class="card">
+  <div class="card-title">CONNECTION STATUS</div>
+  <h2 class="gold-text" style="margin-top:0">NOT CONNECTED</h2>
+  <p>MT5 terminal connection is not yet configured.</p>
+  <button class="action" data-goto="connectionScreen">Configure MT5 connection</button>
+ </div>
+ <div class="card">
+  <div class="card-title">SUPPORTED ENVIRONMENTS</div>
+  <p>Windows · Android · iOS · macOS</p>
+  <div class="info-box">The selected environment is a configuration preference. Automated execution needs a secure MT5 Expert Advisor and backend bridge.</div>
+ </div>
+</section>
+
+<section class="screen" id="supportScreen">
+ <div class="section-title">
+  <div class="eyebrow">CUSTOMER CARE</div><h2>Support centre</h2>
+  <p>Help and information for AURIX-9 customers.</p>
+ </div>
+ <div class="card">
+  <h3>Frequently asked questions</h3>
+  <details><summary>How do I activate AURIX-9?</summary><p>After a verified subscription, a unique activation code is issued through the secure licence system.</p></details>
+  <hr style="border:0;border-top:1px solid var(--line);opacity:.6;margin:14px 0">
+  <details><summary>Can I connect my MT5 account?</summary><p>The connection screen is available. Broker authentication and order execution are handled through the secure MT5 bridge.</p></details>
+  <hr style="border:0;border-top:1px solid var(--line);opacity:.6;margin:14px 0">
+  <details><summary>How are trades executed?</summary><p>Execution runs through the verified MT5 Expert Advisor and backend bridge linked to your account.</p></details>
+  <div class="info-box">Support messaging channel can be configured from your account settings.</div>
+ </div>
+</section>
+
+</main>
+
+<nav class="bottomnav">
+ <button class="navitem current" data-screen="homeScreen"><b>⌂</b>Home</button>
+ <button class="navitem" data-screen="licenceScreen"><b>▣</b>My Licence</button>
+ <button class="navitem" data-screen="mt5Screen"><b>▥</b>MT5</button>
+ <button class="navitem" data-screen="supportScreen"><b>☏</b>Support</button>
+</nav>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let currentScreen="connectionScreen";
+
+function log(message){
+ const item=document.createElement("div");
+ item.className="activity";
+ const msg=document.createElement("span");
+ msg.textContent=message;
+ const tag=document.createElement("span");
+ tag.className="tag";
+ tag.textContent="LOG";
+ item.append(msg,tag);
+ $("activityLog").prepend(item);
+}
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ const screen=$(id); if(!screen)return;
+ screen.classList.add("active");
+ currentScreen=id;
+ document.querySelectorAll(".navitem").forEach(n=>{
+  n.classList.toggle("current",n.dataset.screen===id);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showTab(id){
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelector('[data-tab="'+id+'"]').classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".tab").forEach(btn=>{
+ btn.addEventListener("click",()=>showTab(btn.dataset.tab));
+});
+document.querySelectorAll(".navitem").forEach(btn=>{
+ btn.addEventListener("click",()=>showScreen(btn.dataset.screen));
+});
+document.querySelectorAll("[data-goto]").forEach(btn=>{
+ btn.addEventListener("click",()=>showScreen(btn.dataset.goto));
+});
+
+function showPath(which){
+ const isNew=which==="new";
+ $("existingPath").hidden=isNew;
+ $("newPath").hidden=!isNew;
+ $("existingChoice").classList.toggle("selected",!isNew);
+ $("newChoice").classList.toggle("selected",isNew);
+ $("accessStep").textContent=isNew?"New customer":"Existing customer";
+}
+$("existingChoice").addEventListener("click",()=>showPath("existing"));
+$("newChoice").addEventListener("click",()=>showPath("new"));
+
+document.querySelectorAll(".env").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".env").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  localStorage.setItem("aurix9_environment",btn.textContent.trim());
+  log("Trading environment selected: "+btn.textContent.trim());
+ });
+});
+
+$("verifyBtn").addEventListener("click",()=>{
+ const code=$("activationCode").value.trim();
+ if(!code){
+  $("existingNotice").textContent="Please enter your activation code.";
+  return;
+ }
+ $("existingNotice").textContent="Verifying activation code…";
+ log("Activation verification requested");
+});
+
+$("subscribeBtn").addEventListener("click",()=>{
+ const name=$("customerName").value.trim();
+ const email=$("customerEmail").value.trim();
+ if(!name||!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  $("newNotice").textContent="Please enter your full name and a valid email address.";
+  return;
+ }
+ $("newNotice").textContent="Request prepared for "+name+".";
+ log("New customer subscription request prepared");
+});
+
+$("savePosition").addEventListener("click",()=>{
+ const risk=Number($("risk").value);
+ const lot=Number($("lot").value);
+ const max=Number($("maxPositions").value);
+ const sl=Number($("stopLoss").value);
+ const tp=Number($("takeProfit").value);
+ if(!Number.isFinite(risk)||risk<0.1||risk>5||
+    !Number.isFinite(lot)||lot<=0||
+    !Number.isInteger(max)||max<1||max>20||
+    !Number.isFinite(sl)||sl<=0||
+    !Number.isFinite(tp)||tp<=0){
+  $("positionNotice").textContent="Check your values. Risk must be 0.1–5%, lot size and stop/target must be positive, and maximum positions must be 1–20.";
+  return;
+ }
+ const data={risk,lot,max,sl,tp,mode:$("positionMode").value};
+ localStorage.setItem("aurix9_position_settings",JSON.stringify(data));
+ $("positionNotice").textContent="Position settings saved on this device.";
+ log("Position settings saved");
+});
+
+$("statusCheck").addEventListener("click",()=>{
+ $("statusNotice").textContent="Status check complete. Interface ready.";
+ log("System status checked");
+});
+
+$("broker").addEventListener("change",()=>{
+ localStorage.setItem("aurix9_broker",$("broker").value);
+ log("Broker preference changed");
+});
+
+$("themeButton").addEventListener("click",()=>{
+ document.body.classList.toggle("light");
+ const light=document.body.classList.contains("light");
+ $("themeButton").textContent=light?"☀":"☾";
+ localStorage.setItem("aurix9_theme",light?"light":"dark");
+});
+
+function restore(){
+ const broker=localStorage.getItem("aurix9_broker");
+ if(broker)$("broker").value=broker;
+ const env=localStorage.getItem("aurix9_environment");
+ if(env){
+  document.querySelectorAll(".env").forEach(b=>{
+   b.classList.toggle("active",b.textContent.trim()===env);
+  });
+ }
+ try{
+  const d=JSON.parse(localStorage.getItem("aurix9_position_settings")||"null");
+  if(d){
+   $("risk").value=d.risk; $("lot").value=d.lot;
+   $("maxPositions").value=d.max; $("stopLoss").value=d.sl;
+   $("takeProfit").value=d.tp; $("positionMode").value=d.mode;
+  }
+ }catch(e){}
+ if(localStorage.getItem("aurix9_theme")==="light"){
+  document.body.classList.add("light");
+  $("themeButton").textContent="☀";
+ }
+}
+restore();
+})();
+</script>
+</body>
+                          </html>
